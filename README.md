@@ -1,158 +1,97 @@
-FaceAttend — Python Desktop Face Recognition Attendance System (Classical Version)
+# FaceAttend
 
-Author: [Your Name]
-Date: [Today’s Date]
-Version: 1.0
+**Hệ thống Điểm danh Nhận diện Khuôn mặt trên Desktop (Phiên bản Cổ điển)**
 
-⸻
+FaceAttend là một ứng dụng desktop được xây dựng bằng Python, sử dụng các thuật toán thị giác máy tính cổ điển (Classical Computer Vision) để nhận diện khuôn mặt và chấm công tự động. Hệ thống được thiết kế để hoạt động offline, bảo mật và dễ dàng sử dụng trên nền tảng macOS (và Windows).
 
-1. Objective
+---
 
-Develop a Python-based desktop application for Mac that captures user attendance via face recognition, using classical algorithms (no deep learning, machine learning, or AI). The system should maximize accuracy within classical constraints and provide a user-friendly Tkinter-based interface.
+## 🚀 Trạng thái Dự án
 
-⸻
+Hiện tại, dự án đã hoàn thành **Giai đoạn 4 (Phase 4)**.
 
-2. Scope
+**Các tính năng đã hoàn thiện:**
+- ✅ **Đăng ký khuôn mặt**: Chụp và lưu trữ dữ liệu khuôn mặt người dùng mới.
+- ✅ **Nhận diện thời gian thực**: Sử dụng thuật toán LBPH để nhận diện khuôn mặt từ webcam.
+- ✅ **Chấm công tự động**: Ghi lại thời gian điểm danh vào file CSV.
+- ✅ **Quản lý dữ liệu**: Xem và xuất nhật ký chấm công (Logs Viewer).
+- ✅ **Lưu trữ**: Hệ thống lưu trữ file cục bộ an toàn và có cấu trúc.
 
-2.1 In Scope
-• Face registration via webcam.
-• Automatic face detection and recognition for attendance logging.
-• Use of classical algorithms (LBPH, Eigenfaces, Fisherfaces — prioritize LBPH).
-• Data storage in local filesystem:
-• Store registered face images.
-• Store attendance logs in CSV format.
-• Tkinter-based UI with basic interaction:
-• Face registration.
-• Attendance capture.
-• Attendance log viewing/export.
-• Single device operation (Mac).
-• Installation-based distribution.
-• Grayscale processing and histogram equalization for accuracy improvement.
+---
 
-2.2 Out of Scope
-• Deep learning, machine learning, or AI-based face recognition.
-• Web-based or cloud-based solutions.
-• User authentication/security.
-• Admin dashboards.
-• Database storage (No SQL/NoSQL DBMS).
-• Offline mode (the app can be online but doesn’t depend on online resources).
-• Backup/recovery mechanisms.
+## 🛠 Công nghệ Sử dụng
 
-⸻
+Dự án được xây dựng dựa trên các công nghệ mã nguồn mở mạnh mẽ:
 
-3. Functional Requirements
+| Thành phần | Công nghệ |
+| :--- | :--- |
+| **Ngôn ngữ** | Python 3.8+ |
+| **Giao diện (UI)** | Tkinter (Thư viện chuẩn của Python) |
+| **Thị giác máy tính** | OpenCV (Haar Cascades, LBPH) |
+| **Xử lý dữ liệu** | Pandas, NumPy |
+| **Xử lý ảnh** | Pillow (PIL) |
 
-ID Requirement
-FR-1 The system shall allow users to register faces by capturing multiple (5–10) images through webcam.
-FR-2 The system shall preprocess images to grayscale and apply histogram equalization to improve image quality.
-FR-3 The system shall use LBPH for face recognition with optional fallbacks to Eigenfaces or Fisherfaces.
-FR-4 The system shall automatically detect faces from webcam stream using Haar Cascades.
-FR-5 The system shall automatically recognize faces without manual triggering during attendance capture.
-FR-6 The system shall store face images in organized folders in the local filesystem.
-FR-7 The system shall store attendance logs (timestamp + user ID) in a CSV file daily.
-FR-8 The system shall allow users to view attendance logs in the UI.
-FR-9 The system shall allow users to export attendance logs as CSV files.
-FR-10 The system shall work exclusively on Mac platforms.
-FR-11 The system shall provide simple error messages (e.g., “No face detected”, “Face not recognized”).
+---
 
-⸻
+## 📂 Cấu trúc Dự án
 
-4. Non-Functional Requirements
-
-ID Requirement
-NFR-1 The application shall provide 90%+ accuracy in controlled lighting conditions using classical algorithms.
-NFR-2 The system shall start up in under 5 seconds.
-NFR-3 The application shall process a face detection/recognition within 1 second.
-NFR-4 The system shall have a minimalist UI via Tkinter.
-NFR-5 The application shall not store data externally — all storage is local.
-NFR-6 The application shall maintain a confidence threshold for recognition to reduce false positives (configurable, e.g., 50–80).
-NFR-7 Face images and logs shall be stored in a structured filesystem layout.
-NFR-8 The system shall provide a simple installer (using PyInstaller or similar) for deployment on Mac.
-NFR-9 The system shall be lightweight, not consuming more than 100MB of RAM during idle operations.
-
-⸻
-
-5. User Interface
-
-UI ID Feature
-UI-1 Home Screen: Buttons to Register Face, Start Attendance, View Attendance Logs.
-UI-2 Face Registration Screen: Webcam live feed, Capture multiple images with slight pose/lighting variations.
-UI-3 Attendance Capture Screen: Webcam live feed with real-time scanning; show name/ID upon successful recognition.
-UI-4 Logs Screen: Display attendance records and allow export to CSV.
-UI-5 Status Area: Show live status messages (e.g., “Scanning for faces…”, “Face recognized: User 001”).
-
-⸻
-
-6. Technical Design
-
-6.1 Architecture Overview
-• UI Layer: Tkinter GUI.
-• Face Detection: Haar Cascade Classifier (OpenCV).
-• Face Recognition: LBPH Recognizer (OpenCV).
-• Preprocessing:
-• Convert images to grayscale.
-• Apply histogram equalization.
-• Storage:
-• Face images: faces/<user_id>/img1.jpg, img2.jpg, ...
-• Attendance logs: attendance_logs/YYYY-MM-DD.csv
-• Installer: PyInstaller to generate .app for Mac.
-
-6.2 Directory Structure
-
+```
 FaceAttend/
-├── faces/
-│ ├── 001/
-│ │ ├── img1.jpg
-│ │ ├── img2.jpg
-├── attendance_logs/
-│ ├── 2025-05-31.csv
-├── trainer.yml # LBPH trained model
-├── main.py # Application entry point
-├── README.md
+├── main.py                     # File chạy chính của ứng dụng
+├── requirements.txt            # Các thư viện phụ thuộc
+├── faces/                      # Thư mục chứa dữ liệu ảnh khuôn mặt
+│   ├── users.json              # Danh sách người dùng
+│   └── [user_id]/              # Ảnh training của từng user
+├── attendance_logs/            # Thư mục chứa file điểm danh (CSV)
+├── src/                        # Mã nguồn chính
+│   ├── ui/                     # Giao diện người dùng (Camera, Registration, Logs...)
+│   ├── recognition/            # Logic nhận diện (Face Detector, LBPH, Image Processor)
+│   ├── storage/                # Quản lý lưu trữ file
+│   └── camera/                 # Quản lý Webcam
+├── trainer.yml                 # Model nhận diện đã được train
+└── README.md                   # Tài liệu hướng dẫn này
+```
 
-⸻
+---
 
-7. Acceptance Criteria
+## ⚙️ Cài đặt và Chạy Dự án
 
-ID Acceptance Test
-AC-1 A user can register their face with 5+ sample images.
-AC-2 A user can have their attendance marked by facing the webcam, without needing to press any buttons.
-AC-3 Attendance logs are created and stored correctly in CSV format daily.
-AC-4 The system recognizes registered users with a minimum of 90% accuracy under normal lighting.
-AC-5 The user interface is usable and does not freeze during webcam operation.
-AC-6 The app can be installed and launched on Mac without requiring terminal commands.
+### 1. Yêu cầu hệ thống
+- Python 3.8 trở lên.
+- Webcam đang hoạt động.
 
-⸻
+### 2. Cài đặt thư viện
+Mở terminal tại thư mục dự án và chạy lệnh sau để cài đặt các thư viện cần thiết:
 
-8. Milestones
+```bash
+pip install -r requirements.txt
+```
 
-Milestone Target Date Description
-M1 +1 Week Set up basic Tkinter GUI + Webcam access
-M2 +2 Weeks Implement face registration (capture + save)
-M3 +3 Weeks Implement face recognition + attendance logging
-M4 +4 Weeks Build basic log viewing + CSV export
-M5 +5 Weeks Accuracy tuning (threshold testing, environment stabilization)
-M6 +6 Weeks Build installer for Mac using PyInstaller
-M7 +7 Weeks Final testing, documentation, and delivery
+### 3. Chạy ứng dụng
+Khởi chạy ứng dụng bằng lệnh:
 
-⸻
+```bash
+python main.py
+```
 
-9. Risks and Mitigation
+---
 
-Risk Impact Mitigation
-Poor lighting/pose causes low recognition accuracy High Encourage consistent lighting; implement multiple sample captures and preprocessing.
-Haar Cascade may have false detections Medium Fine-tune cascade parameters and limit frame capture rate to avoid overloading.
-LBPH model may not scale with hundreds of users Medium Limit to <100 users for first version; explore hybrid approaches later if needed.
-Tkinter UI limitations for complex UX Low Minimal UI is sufficient for V1; revisit UX improvements in later versions.
+## 📖 Hướng dẫn Sử dụng
 
-⸻
+1. **Đăng ký (Register Face)**:
+   - Nhập tên người dùng.
+   - Nhìn vào camera và chụp 5-10 bức ảnh ở các góc độ nhẹ khác nhau.
+   - Hệ thống sẽ tự động train model.
 
-10. Glossary
-    • LBPH: Local Binary Pattern Histograms — a classical face recognition algorithm robust to lighting changes.
-    • Haar Cascade: A classical object detection method useful for detecting faces.
-    • Tkinter: Python’s standard GUI package.
-    • CSV: Comma-Separated Values — file format for attendance log export.
+2. **Điểm danh (Start Attendance)**:
+   - Chọn chức năng "Start Attendance".
+   - Camera sẽ quét và nhận diện khuôn mặt.
+   - Nếu nhận diện thành công, hệ thống sẽ ghi log với thời gian hiện tại.
 
-⸻
+3. **Xem nhật ký (View Logs)**:
+   - Chọn "View Attendance Logs" để xem lịch sử điểm danh.
+   - Có thể xuất dữ liệu ra file CSV.
 
-End of Document
+---
+
+**Lưu ý**: Dự án sử dụng thuật toán cổ điển (Haar Cascades & LBPH) nên sẽ hoạt động tốt nhất trong điều kiện ánh sáng ổn định và người dùng nhìn thẳng vào camera.
